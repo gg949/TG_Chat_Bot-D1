@@ -1,4 +1,9 @@
-
+/*
+ * TG_Chat_Bot-D1 v3.8（图像验证 + 消息撤回 + CAS 云黑名单）
+ * Telegram 双向私聊机器人 · Cloudflare Worker + D1 单文件部署
+ * 六种验证模式 / CAS 云黑名单 / 首链拦截 / 屏蔽词 / 话题转发与撤回
+ * 部署教程见仓库 README · 更新日期：2026-12-06
+ */
 // --- 1. 静态配置与常量 ---
 const DB_INIT_DONE = { done: false };
 // In-memory per-isolate caches (Workers isolates are recycled; D1 remains the source of truth).
@@ -3078,16 +3083,3 @@ async function handleAdminInput(id, msg, state, env) {
   }
 }
 
-// --- v2: test-only exports (Cloudflare Workers ignores extra exports) ---
-// Exposed so smoke-test.mjs can exercise the changed functions directly against a
-// fake D1 + fake fetch, without driving the whole webhook. Not used at runtime.
-export const __test__ = {
-  api, markUpdateOnce, getCfg, setCfg, deleteCfg, getUser, getUserFresh, updUser,
-  handleCallback, handleInlineVerifyCallback, handleSpamHoldCallback, handlePrivate,
-  handleEdit, handleVerifiedMsg, runMessageFilters, maybeHoldFirstLink,
-  safeDeleteMessage, safeRegexTest, keywordToRegExp, cachedRegexTest, normalizeText, keywordHit, cbData,
-  isNotModifiedError, isTopicGoneError, checkCasBlacklist, getListKB,
-  getAdminSets, checkRateLimit, sendStart, getBool, getJsonCfg,
-  generateImageCaptcha, buildCaptchaSvg, handleTopicClose, handleVerifyPage, ensureDbInit,
-  sendTurnstileChallenge, handleTokenSubmit, sendManualHold
-};
